@@ -5,6 +5,9 @@ import SiteFooter from "../components/SiteFooter";
 // ─── Colour tokens ─────────────────────────────────────────────────────────────
 const TEAL   = "#14534D";
 const RED    = "rgb(169,69,69)";
+const RED_2  = "#AE5150";
+const RED_3  = "#B35C5A";
+const GOLD   = "#F8B519";
 const PINK   = "#E62F80";
 
 export default function HomePage() {
@@ -472,46 +475,262 @@ function QuotePlaceholderSection() {
   );
 }
 
-// ─── Diwali special menu ──────────────────────────────────────────────────────
-const DIWALI_PAGES = [
+// ─── Food menu — Figma node 1:1130 ─────────────────────────────────────────────
+const ITEM_COLORS = [RED, RED_2, RED_3];
+
+function MenuColumn({ section }) {
+  return (
+    <div style={{ width: "100%", marginBottom: "clamp(28px, 3.5vw, 53px)", textAlign: "center" }}>
+      <h3 style={{
+        fontFamily: "'BERNIER Distressed', cursive",
+        fontSize: "clamp(28px, 3.42vw, 52px)", fontWeight: 400,
+        lineHeight: 1.06, color: TEAL, margin: "0 0 clamp(14px, 1.41vw, 21px) 0", textTransform: "uppercase",
+      }}>
+        {section.title}
+      </h3>
+      <div style={{ width: "80px", height: "1px", backgroundColor: "rgba(20,83,77,0.35)", margin: "0 auto 18px" }} />
+      {section.items.map((item, i) => {
+        const color = ITEM_COLORS[i % ITEM_COLORS.length];
+        return (
+          <div key={i} style={{ marginBottom: "clamp(16px, 2.01vw, 30px)" }}>
+            <div style={{
+              display: "inline-flex",
+              alignItems: "baseline", gap: "10px", marginBottom: "clamp(6px, 1.1vw, 16px)",
+            }}>
+              <span style={{
+                fontFamily: "'BERNIER Distressed', cursive",
+                fontSize: "clamp(16px, 1.9vw, 29px)", fontWeight: 400,
+                color, textTransform: "uppercase",
+              }}>{item.name}</span>
+              <span style={{
+                fontFamily: "'BERNIER Distressed', cursive",
+                fontSize: "clamp(16px, 1.9vw, 29px)",
+                color, whiteSpace: "nowrap",
+              }}>{item.price}</span>
+            </div>
+            {item.desc && (
+              <p style={{
+                fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif",
+                fontSize: "clamp(11px, 1.24vw, 19px)", fontWeight: 400,
+                color: "#3a3a3a", lineHeight: 1.45, margin: "0 auto",
+                textTransform: "uppercase", letterSpacing: "0.02em",
+                maxWidth: "90%",
+              }}>{item.desc}</p>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+const MENU_LEFT = [
   {
-    src: "/assets/diwali-menu/small-plates.webp",
-    alt: "Diwali menu, Safar Ki Shuruaat small plates",
+    title: "Papad & Accompaniments",
+    items: [
+      { name: "Papad Sampler", price: "10", desc: "cilantro chutney | mango chutney | smoky tomato chutney" },
+      { name: "Cucumber Raita", price: "5", desc: "cucumber | yogurt | roasted cumin" },
+    ],
   },
   {
-    src: "/assets/diwali-menu/mains.webp",
-    alt: "Diwali menu, Safar Ka Swaad mains and sides",
+    title: "Safar Ki Shuruaat (Small Plates)",
+    items: [
+      { name: "Palak Chaat", price: "14", desc: "crispy spinach | yogurt | tamarind" },
+      { name: "Multigrain Sev Puri", price: "12", desc: "spiced potato | avocado | green chutney | pomegranate" },
+      { name: "Samosa (2pc)", price: "10", desc: "potato | peas | mint chutney | tamarind chutney" },
+      { name: "Vada Pav", price: "14", desc: "spiced potato | curry leaves | garlic chutney | buns" },
+      { name: "Dahi Ke Kebab", price: "16", desc: "hung yogurt | herbs | vermicelli" },
+      { name: "Lasooni Gobhi", price: "12", desc: "crispy cauliflower | garlic glaze | green chili" },
+      { name: "Pani Puri", price: "10", desc: "spiced potato | white peas | mint water | tamarind water" },
+      { name: "Chicken Lollipop", price: "16", desc: "sweet & spicy sauce" },
+    ],
+  },
+  {
+    title: "Sides",
+    items: [
+      { name: "Dal Makhani", price: "10", desc: "lentils | kidney beans | butter" },
+      { name: "Gobhi Aloo", price: "10", desc: "cauliflower | cumin | ginger" },
+      { name: "Eggplant Bharta", price: "10", desc: "roasted eggplant | tomatoes | onions | smoked spices" },
+    ],
+  },
+  {
+    title: "Safar Ke Saath (Breads)",
+    items: [
+      { name: "Garlic Naan", price: "5" },
+      { name: "Butter Naan", price: "5" },
+      { name: "Multigrain Roti", price: "5" },
+      { name: "Lachha Paratha", price: "5" },
+      { name: "Amul Cheese Kulcha", price: "6" },
+    ],
+  },
+  {
+    title: "Cocktail Menu",
+    items: [
+      { name: "Kaffir Lime & Lemongrass Gimlet", price: "16", desc: "gin, kaffir lime & lemongrass cordial, peychaud's bitters" },
+      { name: "Highway48 Sour", price: "16", desc: "white rum, spiced rum, almond syrup, coconut liqueur, lime juice" },
+      { name: "Strawberry Negroni", price: "16", desc: "strawberry gin, sweet red vermouth, campari, grapefruit sour, grapefruit bitters" },
+      { name: "Aam Margarita", price: "16", desc: "tequila blanco, mango vodka, citric acid mix, simple syrup, mango foam" },
+      { name: "Old Fashioned – Banana & Jaggery", price: "16", desc: "bourbon whiskey, banana oleo, angostura, cacao bitters" },
+      { name: "Paloma Guava", price: "16", desc: "tequila, guava soda, simple syrup, lime juice" },
+    ],
+  },
+];
+
+const MENU_RIGHT = [
+  {
+    title: "Tandoor",
+    items: [
+      { name: "Paneer Dil Khush Kebab", price: "16", desc: "stuffed paneer | cheese | cashews" },
+      { name: "Tandoori Chicken Tikka", price: "18", desc: "garam masala" },
+      { name: "Lamb Seekh Kebab", price: "16", desc: "minced lamb | ginger | green chili" },
+      { name: "Chicken Seekh Kebab", price: "16", desc: "ginger | coriander | green chillies" },
+      { name: "Tandoori Salmon", price: "22", desc: "yogurt | pickling spices | garam masala" },
+    ],
+  },
+  {
+    title: "Safar Ka Swaad (Mains)",
+    items: [
+      { name: "Saag Paneer", price: "20", desc: "spinach | garlic | cream" },
+      { name: "Kadhai Paneer", price: "20", desc: "spicy tomato sauce | onions | bell peppers" },
+      { name: "Vegetable Biryani", price: "20", desc: "yogurt | green chili | garam masala" },
+      { name: "Mangalorean Fish Curry", price: "25", desc: "kingfish | tamarind | coastal spices" },
+      { name: "Shrimp Moilee", price: "22", desc: "shrimp | coconut milk | curry leaves" },
+      { name: "Butter Chicken", price: "22", desc: "creamy tomato | fenugreek" },
+      { name: "Chicken Kolhapuri", price: "22", desc: "whole spices | dry coconut | onions" },
+      { name: "Bombay Chicken Biryani", price: "24", desc: "aromatic spices | tomato | yogurt" },
+      { name: "Lamb Nihari", price: "26", desc: "slowly cooked lamb shank | star anise | fennel seeds" },
+      { name: "Dum Lamb Biryani", price: "25", desc: "saffron | ghee | whole spices" },
+      { name: "Lamb Taar Korma", price: "25", desc: "caramelized onions | almonds | coconut" },
+    ],
+  },
+  {
+    title: "Meetha Safar (Desserts)",
+    items: [
+      { name: "Gulab Jamun", price: "9", desc: "condensed milk dumplings fried in pure ghee & soaked in rose-cardamom syrup" },
+      { name: "Rasmalai", price: "9", desc: "classic south asian dessert consisting of soft, spongy cottage cheese patties soaked in rich, sweetened, and thickened milk" },
+      { name: "Ice Cream / Sorbet", price: "8", desc: "ask your server for flavours" },
+    ],
+  },
+  {
+    title: "Zero Proof",
+    items: [
+      { name: "Garden Smash", price: "9", desc: "seedlip garden, basil, lemon, elderflower" },
+      { name: "Lychee Spritz", price: "9", desc: "seedlip garden, lemon, sparkling lychee, lychee boba" },
+      { name: "Masala Nimbu Shikanji", price: "9", desc: "lime juice, simple syrup, nh48 special masala blend, soda water" },
+      { name: "Malabar Colada", price: "9", desc: "lyre's n/a white rum, coconut water, pineapple & ginger syrup, soda water, pineapple boba" },
+    ],
   },
 ];
 
 function FoodMenuSection() {
   const width = useWindowWidth();
   const mob = width < 768;
+  const px = mob ? "20px" : "clamp(24px, 6vw, 93px)";
 
   return (
     <section id="menu-section" style={{
+      position: "relative",
       width: "100%",
-      backgroundColor: "#F7EAD7",
-      padding: mob ? "16px 10px 24px" : "36px 24px 48px",
+      backgroundColor: GOLD,
+      padding: mob ? "40px 0 0" : "64px 0 0",
+      overflow: "hidden",
     }}>
+      {/* Left/right vines + middle flower — Figma node 1:38, positioned at their actual band */}
+      {!mob && (
+        <>
+          <img src="/assets/home-page/new/menu-vine-left.svg" alt="" aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: "1%", width: "clamp(70px, 6.5vw, 100px)",
+              top: "31.56%", height: "36.88%",
+              objectFit: "contain",
+              pointerEvents: "none",
+              zIndex: 0,
+            }} />
+          <img src="/assets/home-page/new/menu-vine-right.svg" alt="" aria-hidden="true"
+            style={{
+              position: "absolute",
+              right: "1%", width: "clamp(70px, 6.5vw, 100px)",
+              top: "31.56%", height: "36.88%",
+              objectFit: "contain",
+              pointerEvents: "none",
+              zIndex: 0,
+            }} />
+          <img src="/assets/home-page/new/menu-flower-icon.png" alt="" aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: "50%", transform: "translateX(-50%)",
+              width: "clamp(60px, 7vw, 110px)",
+              top: "31.56%", height: "36.88%",
+              objectFit: "contain",
+              pointerEvents: "none",
+              zIndex: 0,
+            }} />
+        </>
+      )}
+
+      <div style={{ paddingLeft: px, paddingRight: px, position: "relative", zIndex: 1 }}>
+        <h2 style={{
+          fontFamily: "'BERNIER Distressed', cursive",
+          color: PINK,
+          fontSize: mob ? "clamp(32px, 10vw, 44px)" : "clamp(44px, 5.5vw, 82px)",
+          textAlign: "center",
+          margin: mob ? "0 0 32px" : "0 0 48px",
+        }}>
+          menu
+        </h2>
+
+        <div style={{
+          display: "flex",
+          flexDirection: mob ? "column" : "row",
+          gap: mob ? "8px" : "clamp(70px, 7.5vw, 120px)",
+          maxWidth: "980px",
+          margin: "0 auto",
+        }}>
+          {mob ? (
+            // Mobile: Papad, Small Plates, Tandoor, Mains, Sides, Breads, Desserts, Cocktail, Zero Proof
+            <>
+              <MenuColumn section={MENU_LEFT[0]} /> {/* Papad */}
+              <MenuColumn section={MENU_LEFT[1]} /> {/* Small Plates */}
+              <MenuColumn section={MENU_RIGHT[0]} /> {/* Tandoor */}
+              <MenuColumn section={MENU_RIGHT[1]} /> {/* Mains */}
+              <MenuColumn section={MENU_LEFT[2]} /> {/* Sides */}
+              <MenuColumn section={MENU_LEFT[3]} /> {/* Breads */}
+              <MenuColumn section={MENU_RIGHT[2]} /> {/* Desserts */}
+              <MenuColumn section={MENU_LEFT[4]} /> {/* Cocktail */}
+              <MenuColumn section={MENU_RIGHT[3]} /> {/* Zero Proof */}
+            </>
+          ) : (
+            // Desktop: Two columns
+            <>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                {MENU_LEFT.map((section) => <MenuColumn key={section.title} section={section} />)}
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                {MENU_RIGHT.map((section) => <MenuColumn key={section.title} section={section} />)}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+
+      {/* Bottom boundary strip — Figma decorative border */}
       <div style={{
+        position: "relative",
+        zIndex: 1,
         width: "100%",
-        maxWidth: "860px",
-        margin: "0 auto",
+        height: mob ? "24px" : "clamp(30px, 4.8vw, 72px)",
+        marginTop: mob ? "32px" : "48px",
         display: "flex",
-        flexDirection: "column",
-        gap: mob ? "12px" : "20px",
+        alignItems: "flex-end",
+        overflow: "hidden",
       }}>
-        {DIWALI_PAGES.map((page) => (
-          <img
-            key={page.src}
-            src={page.src}
-            alt={page.alt}
-            width={2448}
-            height={3167}
-            style={{ width: "100%", height: "auto", display: "block" }}
-          />
-        ))}
+        {Array.from({ length: 16 }, (_, i) => [
+          <img key={`a${i}`} src="/assets/home-page/new/menu-boundary-vector-1.png" alt=""
+            style={{ height: "100%", width: "auto", flexShrink: 0, alignSelf: "flex-start", display: "block" }} />,
+          <img key={`b${i}`} src="/assets/home-page/new/menu-boundary-vector-2.png" alt=""
+            style={{ height: "64%", width: "auto", flexShrink: 0, display: "block" }} />,
+        ]).flat()}
       </div>
     </section>
   );
