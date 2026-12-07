@@ -157,12 +157,12 @@ export default function SiteFooter() {
               width: `${439 * scale}px`,
             }}
           >
-            {/* GENERAL ENQUIRIES label — y=175 */}
+            {/* GENERAL INQUIRIES label — y=175 */}
             <p style={{ ...ftLabel(scale), marginBottom: `${(216 - 175 - 23) * scale}px` }}>
-              GENERAL ENQUIRIES
+              GENERAL INQUIRIES
             </p>
 
-            {/* Enquiries text — y=216, w=439 in Figma (fits on 1 visual line) */}
+            {/* Inquiries text — y=216, w=439 in Figma (fits on 1 visual line) */}
             <p style={{ ...ftBody(scale), marginBottom: `${(295 - 216 - 45) * scale}px` }}>
               HAVE A QUESTION OR A SPECIAL REQUEST?
               <br />
@@ -257,7 +257,7 @@ export default function SiteFooter() {
 
           <div>
             <p style={{ ...ftLabel(0.75), marginBottom: "10px" }}>
-              GENERAL ENQUIRIES
+              GENERAL INQUIRIES
             </p>
             <p style={ftBody(0.75)}>
               HAVE A QUESTION OR A SPECIAL REQUEST?
