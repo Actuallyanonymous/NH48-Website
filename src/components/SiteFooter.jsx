@@ -137,7 +137,11 @@ export default function SiteFooter() {
 
             {/* Hours text — y=336 */}
             <p style={{ ...ftBody(scale), marginBottom: `${(433 - 336 - 68) * scale}px` }}>
+              WEDNESDAY - MONDAY: 5:00 PM - 9:30 PM
+              <br />
               WE ARE NOW OPEN FOR LUNCH 11:30 AM - 2:30 PM (TAKEOUT AND DELIVERY ONLY)
+              <br />
+              (*TUESDAY- CLOSED)
             </p>
 
             {/* Copyright — y=433, fs=15px, color white */}
@@ -247,7 +251,11 @@ export default function SiteFooter() {
           <div>
             <p style={{ ...ftLabel(0.75), marginBottom: "10px" }}>HOURS</p>
             <p style={ftBody(0.75)}>
+              WEDNESDAY - MONDAY: 5:00 PM - 9:30 PM
+              <br />
               WE ARE NOW OPEN FOR LUNCH 11:30 AM - 2:30 PM (TAKEOUT AND DELIVERY ONLY)
+              <br />
+              (*TUESDAY- CLOSED)
             </p>
           </div>
 
