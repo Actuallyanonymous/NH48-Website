@@ -507,6 +507,13 @@ function MenuColumn({ section }) {
                 fontSize: "clamp(16px, 1.9vw, 29px)",
                 color, whiteSpace: "nowrap",
               }}>{item.price}</span>
+              {item.tags && (
+                <span style={{
+                  fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif",
+                  fontSize: "clamp(10px, 1.05vw, 16px)", fontWeight: 700,
+                  color, whiteSpace: "nowrap", letterSpacing: "0.02em",
+                }}>{item.tags}</span>
+              )}
             </div>
             {item.desc && (
               <p style={{
@@ -535,32 +542,33 @@ const MENU_LEFT = [
   {
     title: "Safar Ki Shuruaat (Small Plates)",
     items: [
-      { name: "Palak Chaat", price: "14", desc: "crispy spinach | yogurt | tamarind" },
-      { name: "Multigrain Sev Puri", price: "12", desc: "spiced potato | avocado | green chutney | pomegranate" },
-      { name: "Samosa (2pc)", price: "10", desc: "potato | peas | mint chutney | tamarind chutney" },
-      { name: "Vada Pav", price: "14", desc: "spiced potato | curry leaves | garlic chutney | buns" },
-      { name: "Dahi Ke Kebab", price: "16", desc: "hung yogurt | herbs | vermicelli" },
-      { name: "Lasooni Gobhi", price: "12", desc: "crispy cauliflower | garlic glaze | green chili" },
-      { name: "Pani Puri", price: "10", desc: "spiced potato | white peas | mint water | tamarind water" },
-      { name: "Chicken Lollipop", price: "16", desc: "sweet & spicy sauce" },
+      { name: "Palak Chaat", price: "14", tags: "d,gf,vegan", desc: "crispy spinach | yogurt | tamarind" },
+      { name: "Vada Pav", price: "14", tags: "d,s", desc: "spiced potato | curry leaves | garlic chutney | buns" },
+      { name: "Dahi Ke Kebab", price: "16", tags: "d,n", desc: "hung yogurt | herbs | roasted vermicelli" },
+      { name: "Lasooni Gobhi", price: "12", tags: "vegan", desc: "crispy cauliflower | garlic glaze | green chili" },
+      { name: "Pani Puri", price: "10", tags: "g", desc: "spiced potato | white peas | mint water | tamarind water" },
+      { name: "Papad Pyaaz Kebab", price: "16", tags: "g", desc: "potato | caramelized onion | roasted papad | spicy mayo" },
+      { name: "Multigrain Sev Puri", price: "12", tags: "d,g", desc: "spiced potato | green chutney | tamarind | yogurt" },
+      { name: "Chicken Lollipop", price: "16", tags: "s", desc: "sweet & spicy sauce" },
     ],
   },
   {
     title: "Sides",
     items: [
-      { name: "Dal Makhani", price: "10", desc: "lentils | kidney beans | butter" },
-      { name: "Gobhi Aloo", price: "10", desc: "cauliflower | cumin | ginger" },
-      { name: "Eggplant Bharta", price: "10", desc: "roasted eggplant | tomatoes | onions | smoked spices" },
+      { name: "Vegetable Kolhapuri", price: "10", tags: "vegan", desc: "mixed vegetables | ginger | spices" },
+      { name: "Gobhi Aloo", price: "10", tags: "vegan", desc: "cauliflower | ginger | cumin" },
+      { name: "Eggplant Bharta", price: "10", tags: "vegan", desc: "roasted eggplant | onion | tomato | smoked spices" },
     ],
   },
   {
-    title: "Safar Ke Saath (Breads)",
+    title: "Breads",
     items: [
       { name: "Garlic Naan", price: "5" },
       { name: "Butter Naan", price: "5" },
+      { name: "Chilli Garlic Naan", price: "5" },
       { name: "Multigrain Roti", price: "5" },
-      { name: "Lachha Paratha", price: "5" },
-      { name: "Amul Cheese Kulcha", price: "6" },
+      { name: "Laccha Paratha", price: "5" },
+      { name: "Onion Kulcha", price: "5" },
     ],
   },
   {
@@ -580,27 +588,36 @@ const MENU_RIGHT = [
   {
     title: "Tandoor",
     items: [
-      { name: "Paneer Dil Khush Kebab", price: "16", desc: "stuffed paneer | cheese | cashews" },
-      { name: "Tandoori Chicken Tikka", price: "18", desc: "garam masala" },
-      { name: "Lamb Seekh Kebab", price: "16", desc: "minced lamb | ginger | green chili" },
-      { name: "Chicken Seekh Kebab", price: "16", desc: "ginger | coriander | green chillies" },
-      { name: "Tandoori Salmon", price: "22", desc: "yogurt | pickling spices | garam masala" },
+      { name: "Achari Paneer Tikka", price: "16", tags: "d,gf", desc: "pickling spices | bell pepper | onion" },
+      { name: "Paneer Cheese Bombs", price: "15", tags: "g,d", desc: "makhani ranch" },
+      { name: "Tandoori Chicken Tikka", price: "18", tags: "d,s", desc: "garam masala" },
+      { name: "Chicken Seekh Kebab", price: "16", tags: "d,gf", desc: "ginger | coriander | green chili" },
+      { name: "Butter Chicken Bombs", price: "15", tags: "g,d", desc: "makhani ranch" },
+      { name: "Lamb Seekh Kebab", price: "16", tags: "d,gf", desc: "minced lamb | ginger | green chilli" },
+      { name: "Tandoori Salmon", price: "22", tags: "d,gf", desc: "yogurt | ginger | garam masala" },
     ],
   },
   {
     title: "Safar Ka Swaad (Mains)",
     items: [
-      { name: "Saag Paneer", price: "20", desc: "spinach | garlic | cream" },
-      { name: "Kadhai Paneer", price: "20", desc: "spicy tomato sauce | onions | bell peppers" },
-      { name: "Vegetable Biryani", price: "20", desc: "yogurt | green chili | garam masala" },
-      { name: "Mangalorean Fish Curry", price: "25", desc: "kingfish | tamarind | coastal spices" },
-      { name: "Shrimp Moilee", price: "22", desc: "shrimp | coconut milk | curry leaves" },
-      { name: "Butter Chicken", price: "22", desc: "creamy tomato | fenugreek" },
-      { name: "Chicken Kolhapuri", price: "22", desc: "whole spices | dry coconut | onions" },
-      { name: "Bombay Chicken Biryani", price: "24", desc: "aromatic spices | tomato | yogurt" },
-      { name: "Lamb Nihari", price: "26", desc: "slowly cooked lamb shank | star anise | fennel seeds" },
-      { name: "Dum Lamb Biryani", price: "25", desc: "saffron | ghee | whole spices" },
-      { name: "Lamb Taar Korma", price: "25", desc: "caramelized onions | almonds | coconut" },
+      { name: "Soya Chaap Lababdar", price: "20", tags: "gf,d", desc: "creamy onion-tomato sauce | spices" },
+      { name: "Saag Paneer", price: "20", tags: "d,gf", desc: "spinach | cheese | garlic" },
+      { name: "Dal Makhani", price: "18", tags: "d,gf", desc: "lentil | kidney beans | butter" },
+      { name: "Kadhai Paneer", price: "20", tags: "d,gf", desc: "spicy tomato sauce | bell peppers | onions" },
+      { name: "Butter Chicken", price: "22", tags: "d,gf", desc: "creamy tomato sauce | fenugreek" },
+      { name: "Chicken Kolhapuri", price: "22", tags: "gf,s", desc: "onions | dry coconut | whole spices" },
+      { name: "Alleppy Fish Curry", price: "26", tags: "gf,s", desc: "mahi-mahi | coconut milk | mustard" },
+      { name: "Shrimp Mangalorean Curry", price: "26", tags: "gf,s", desc: "coconut | red chillies | tamarind | curry leaves" },
+      { name: "Lamb Nihari", price: "26", tags: "g,d,s", desc: "slow cooked lamb | aromatic spices | fennel seeds" },
+      { name: "Lamb Taar Korma", price: "26", tags: "d,n,gf", desc: "caramelized onions | coconut | almonds" },
+    ],
+  },
+  {
+    title: "Biryani",
+    items: [
+      { name: "Vegetable Biryani", price: "20", tags: "d,gf,s", desc: "yogurt | mixed vegetables | garam masala" },
+      { name: "Bombay Chicken Biryani", price: "24", tags: "d,gf,s", desc: "aromatic spices | tomato | yogurt" },
+      { name: "Lamb Biryani", price: "25", tags: "d,gf,s", desc: "saffron | ghee | whole spices" },
     ],
   },
   {
@@ -688,17 +705,18 @@ function FoodMenuSection() {
           margin: "0 auto",
         }}>
           {mob ? (
-            // Mobile: Papad, Small Plates, Tandoor, Mains, Sides, Breads, Desserts, Cocktail, Zero Proof
+            // Mobile: Papad, Small Plates, Tandoor, Mains, Biryani, Sides, Breads, Desserts, Cocktail, Zero Proof
             <>
               <MenuColumn section={MENU_LEFT[0]} /> {/* Papad */}
               <MenuColumn section={MENU_LEFT[1]} /> {/* Small Plates */}
               <MenuColumn section={MENU_RIGHT[0]} /> {/* Tandoor */}
               <MenuColumn section={MENU_RIGHT[1]} /> {/* Mains */}
+              <MenuColumn section={MENU_RIGHT[2]} /> {/* Biryani */}
               <MenuColumn section={MENU_LEFT[2]} /> {/* Sides */}
               <MenuColumn section={MENU_LEFT[3]} /> {/* Breads */}
-              <MenuColumn section={MENU_RIGHT[2]} /> {/* Desserts */}
+              <MenuColumn section={MENU_RIGHT[3]} /> {/* Desserts */}
               <MenuColumn section={MENU_LEFT[4]} /> {/* Cocktail */}
-              <MenuColumn section={MENU_RIGHT[3]} /> {/* Zero Proof */}
+              <MenuColumn section={MENU_RIGHT[4]} /> {/* Zero Proof */}
             </>
           ) : (
             // Desktop: Two columns
@@ -711,6 +729,22 @@ function FoodMenuSection() {
               </div>
             </>
           )}
+        </div>
+
+        {/* Dietary key + allergy note */}
+        <div style={{
+          maxWidth: "980px", margin: mob ? "8px auto 0" : "0 auto", textAlign: "center",
+          fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", color: "#3a3a3a",
+        }}>
+          <p style={{
+            fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontSize: "clamp(11px, 1.24vw, 19px)", fontWeight: 700, color: RED,
+            textTransform: "uppercase", letterSpacing: "0.02em", lineHeight: 1.45, margin: "0 0 12px",
+          }}>
+            g : contains gluten &nbsp;|&nbsp; d : contains dairy &nbsp;|&nbsp; n : contains nuts &nbsp;|&nbsp; s : spicy &nbsp;|&nbsp; gf : gluten free
+          </p>
+          <p style={{ fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", fontSize: "clamp(10px, 0.95vw, 14px)", lineHeight: 1.5, margin: 0, textTransform: "none" }}>
+            Please inform your server of any food allergies or dietary restrictions before ordering. While we take precautions, our kitchen handles common allergens, and we cannot guarantee that any item is completely free from cross-contact. Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.
+          </p>
         </div>
       </div>
 
